@@ -1,0 +1,287 @@
+/* ================================================================
+   ContextVault — Settings Page Styles
+   ================================================================ */
+
+:root {
+    --st-bg: #0a0c10;
+    --st-bg-card: rgba(21, 24, 32, 0.8);
+    --st-border: rgba(255, 255, 255, 0.06);
+    --st-text: #e8eaf0;
+    --st-text-muted: #6b7280;
+    --st-accent: #6C63FF;
+    --st-accent-glow: rgba(108, 99, 255, 0.3);
+    --st-success: #00C9A7;
+    --st-danger: #FF6B6B;
+    --st-font: 'Inter', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--st-font);
+    background: var(--st-bg);
+    color: var(--st-text);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    background-image: radial-gradient(ellipse at 50% 0%, rgba(108, 99, 255, 0.05) 0%, transparent 50%);
+}
+
+.st-container {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 24px;
+}
+
+.st-header {
+    margin-bottom: 28px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--st-border);
+}
+
+.st-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 20px;
+}
+
+.st-logo-text {
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--st-accent), #a78bfa);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.st-badge {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 10px;
+    border-radius: 10px;
+    background: rgba(108, 99, 255, 0.12);
+    color: var(--st-accent);
+}
+
+.st-section {
+    margin-bottom: 28px;
+}
+
+.st-section-title {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    letter-spacing: -0.2px;
+}
+
+.st-card {
+    background: var(--st-bg-card);
+    border: 1px solid var(--st-border);
+    border-radius: 14px;
+    padding: 18px 20px;
+    backdrop-filter: blur(8px);
+}
+
+.st-card-danger {
+    border-color: rgba(255, 107, 107, 0.15);
+}
+
+.st-setting-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 8px 0;
+}
+
+.st-setting-row.st-full-width {
+    flex-direction: column;
+    align-items: stretch;
+}
+
+.st-setting-row strong {
+    font-size: 13px;
+    display: block;
+    margin-bottom: 2px;
+}
+
+.st-desc {
+    font-size: 11px;
+    color: var(--st-text-muted);
+    line-height: 1.4;
+}
+
+.st-sub-title {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--st-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin: 8px 0 4px;
+}
+
+.st-divider {
+    border: none;
+    border-top: 1px solid var(--st-border);
+    margin: 10px 0;
+}
+
+/* Toggles */
+.st-toggle {
+    position: relative;
+    display: inline-block;
+    width: 40px;
+    height: 22px;
+    flex-shrink: 0;
+}
+
+.st-toggle input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.st-toggle-slider {
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 22px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.st-toggle-slider::before {
+    content: '';
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    left: 3px;
+    top: 3px;
+    background: #fff;
+    border-radius: 50%;
+    transition: 0.3s;
+}
+
+.st-toggle input:checked+.st-toggle-slider {
+    background: var(--st-accent);
+}
+
+.st-toggle input:checked+.st-toggle-slider::before {
+    transform: translateX(18px);
+}
+
+/* Inputs */
+.st-select,
+.st-input,
+.st-input-sm {
+    padding: 8px 12px;
+    background: rgba(15, 17, 22, 0.9);
+    border: 1px solid var(--st-border);
+    border-radius: 8px;
+    color: var(--st-text);
+    font-size: 13px;
+    font-family: var(--st-font);
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.st-select:focus,
+.st-input:focus,
+.st-input-sm:focus {
+    border-color: var(--st-accent);
+    box-shadow: 0 0 0 3px var(--st-accent-glow);
+}
+
+.st-select option {
+    background: #151820;
+}
+
+.st-input-sm {
+    width: 90px;
+    text-align: center;
+}
+
+.st-input {
+    width: 100%;
+    margin-top: 8px;
+}
+
+/* Buttons */
+.st-btn {
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    font-family: var(--st-font);
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s;
+    white-space: nowrap;
+}
+
+.st-btn:active {
+    transform: scale(0.96);
+}
+
+.st-btn-primary {
+    background: linear-gradient(135deg, var(--st-accent), #8b7aff);
+    color: white;
+    box-shadow: 0 2px 10px var(--st-accent-glow);
+}
+
+.st-btn-primary:hover {
+    box-shadow: 0 4px 18px var(--st-accent-glow);
+    transform: translateY(-1px);
+}
+
+.st-btn-secondary {
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--st-text-muted);
+    border: 1px solid var(--st-border);
+}
+
+.st-btn-secondary:hover {
+    color: var(--st-text);
+    border-color: rgba(255, 255, 255, 0.15);
+}
+
+.st-btn-danger {
+    background: rgba(255, 107, 107, 0.12);
+    color: var(--st-danger);
+    border: 1px solid rgba(255, 107, 107, 0.2);
+}
+
+.st-btn-danger:hover {
+    background: rgba(255, 107, 107, 0.2);
+}
+
+/* Save Bar */
+.st-save-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(21, 24, 32, 0.95);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid var(--st-border);
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    font-size: 13px;
+    color: var(--st-text-muted);
+    animation: slideUpBar 0.3s ease;
+}
+
+@keyframes slideUpBar {
+    from {
+        transform: translateY(100%);
+    }
+
+    to {
+        transform: translateY(0);
+    }
+}

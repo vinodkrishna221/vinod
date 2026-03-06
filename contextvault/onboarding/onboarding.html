@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=600, initial-scale=1.0">
+    <title>Welcome to ContextVault</title>
+    <link rel="stylesheet" href="onboarding.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="ob-container">
+        <!-- Progress Bar -->
+        <div class="ob-progress">
+            <div class="ob-progress-bar" id="progress-bar" style="width: 14%"></div>
+        </div>
+
+        <!-- Steps Container -->
+        <div class="ob-steps" id="steps-container">
+
+            <!-- Step 1: Welcome -->
+            <div class="ob-step active" data-step="1">
+                <div class="ob-hero">
+                    <div class="ob-hero-icon">🧠</div>
+                    <h1>Welcome to <span class="ob-gradient-text">ContextVault</span></h1>
+                    <p class="ob-subtitle">Your AI should know you — regardless of which AI you're using.</p>
+                </div>
+                <div class="ob-features">
+                    <div class="ob-feature">
+                        <span class="ob-feature-icon">🔒</span>
+                        <div>
+                            <strong>100% Private</strong>
+                            <p>All data stays on your device. Zero cloud. Zero tracking.</p>
+                        </div>
+                    </div>
+                    <div class="ob-feature">
+                        <span class="ob-feature-icon">🔄</span>
+                        <div>
+                            <strong>Cross-Platform Memory</strong>
+                            <p>Works across ChatGPT, Claude, Gemini — seamlessly.</p>
+                        </div>
+                    </div>
+                    <div class="ob-feature">
+                        <span class="ob-feature-icon">⚡</span>
+                        <div>
+                            <strong>Zero Setup Required</strong>
+                            <p>Just browse. ContextVault learns automatically.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 2: Name & Profession -->
+            <div class="ob-step" data-step="2">
+                <div class="ob-step-header">
+                    <span class="ob-step-icon">👤</span>
+                    <h2>Who are you?</h2>
+                    <p class="ob-text-muted">Help your AIs know you from the start.</p>
+                </div>
+                <div class="ob-form">
+                    <label class="ob-label">Your Name</label>
+                    <input type="text" id="ob-name" class="ob-input" placeholder="e.g., Vinod Krishna">
+                    <label class="ob-label">Your Profession</label>
+                    <input type="text" id="ob-profession" class="ob-input" placeholder="e.g., Full-stack Developer">
+                    <label class="ob-label">Industry / Domain</label>
+                    <input type="text" id="ob-industry" class="ob-input" placeholder="e.g., AI / Machine Learning">
+                </div>
+            </div>
+
+            <!-- Step 3: Skills -->
+            <div class="ob-step" data-step="3">
+                <div class="ob-step-header">
+                    <span class="ob-step-icon">🛠️</span>
+                    <h2>What are your skills?</h2>
+                    <p class="ob-text-muted">Tools, languages, frameworks you use.</p>
+                </div>
+                <div class="ob-form">
+                    <label class="ob-label">Skills (comma-separated)</label>
+                    <textarea id="ob-skills" class="ob-textarea" rows="3"
+                        placeholder="e.g., React, Python, TypeScript, Machine Learning, Docker"></textarea>
+                </div>
+            </div>
+
+            <!-- Step 4: Preferences -->
+            <div class="ob-step" data-step="4">
+                <div class="ob-step-header">
+                    <span class="ob-step-icon">💡</span>
+                    <h2>How should AI talk to you?</h2>
+                    <p class="ob-text-muted">Set your communication preferences.</p>
+                </div>
+                <div class="ob-form">
+                    <label class="ob-label">Preferred Tone</label>
+                    <select id="ob-tone" class="ob-select">
+                        <option value="">— Select —</option>
+                        <option value="casual">Casual & Friendly</option>
+                        <option value="professional">Professional</option>
+                        <option value="formal">Formal & Academic</option>
+                        <option value="socratic">Socratic (Question-based)</option>
+                    </select>
+                    <label class="ob-label">Response Format</label>
+                    <select id="ob-format" class="ob-select">
+                        <option value="">— Select —</option>
+                        <option value="concise bullet points">Concise Bullet Points</option>
+                        <option value="detailed explanations">Detailed Explanations</option>
+                        <option value="code-focused">Code-Focused</option>
+                        <option value="mixed">Mixed (Context-dependent)</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Step 5: Projects -->
+            <div class="ob-step" data-step="5">
+                <div class="ob-step-header">
+                    <span class="ob-step-icon">🎯</span>
+                    <h2>What are you working on?</h2>
+                    <p class="ob-text-muted">Current projects or goals.</p>
+                </div>
+                <div class="ob-form">
+                    <label class="ob-label">Current Projects (one per line)</label>
+                    <textarea id="ob-projects" class="ob-textarea" rows="3"
+                        placeholder="e.g., Building a Chrome extension for AI memory portability"></textarea>
+                    <label class="ob-label">Learning Goals (one per line)</label>
+                    <textarea id="ob-goals" class="ob-textarea" rows="2"
+                        placeholder="e.g., Learning Rust, Exploring LLM fine-tuning"></textarea>
+                </div>
+            </div>
+
+            <!-- Step 6: Privacy -->
+            <div class="ob-step" data-step="6">
+                <div class="ob-step-header">
+                    <span class="ob-step-icon">🔒</span>
+                    <h2>Privacy Settings</h2>
+                    <p class="ob-text-muted">You're in full control.</p>
+                </div>
+                <div class="ob-privacy-cards">
+                    <div class="ob-privacy-card">
+                        <div class="ob-privacy-header">
+                            <span>🛡️</span>
+                            <strong>Local Storage Only</strong>
+                        </div>
+                        <p>All memories are stored on your device. Nothing is ever sent to external servers.</p>
+                        <span class="ob-badge ob-badge-green">Always On</span>
+                    </div>
+                    <div class="ob-privacy-card">
+                        <div class="ob-privacy-header">
+                            <span>⚠️</span>
+                            <strong>Sensitive Content Filter</strong>
+                        </div>
+                        <p>Automatically detects and skips passwords, credit cards, and other sensitive data.</p>
+                        <span class="ob-badge ob-badge-green">Enabled</span>
+                    </div>
+                    <div class="ob-privacy-card">
+                        <div class="ob-privacy-header">
+                            <span>👁️</span>
+                            <strong>Capture Notifications</strong>
+                        </div>
+                        <p>Get notified each time a memory is captured (optional).</p>
+                        <label class="ob-toggle">
+                            <input type="checkbox" id="ob-capture-review">
+                            <span class="ob-toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 7: Done -->
+            <div class="ob-step" data-step="7">
+                <div class="ob-hero">
+                    <div class="ob-hero-icon ob-hero-icon-done">🎉</div>
+                    <h1>You're all set!</h1>
+                    <p class="ob-subtitle">ContextVault is now watching your AI conversations and building your portable
+                        memory.</p>
+                </div>
+                <div class="ob-summary" id="ob-summary"></div>
+                <div class="ob-tip">
+                    <span>💡</span>
+                    <p>Click the <strong>🧠 ContextVault</strong> icon in your toolbar to view and manage your memories
+                        anytime.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="ob-nav">
+            <button id="btn-skip" class="ob-btn ob-btn-ghost">Skip</button>
+            <div class="ob-nav-dots" id="nav-dots"></div>
+            <button id="btn-next" class="ob-btn ob-btn-primary">Get Started</button>
+        </div>
+    </div>
+
+    <script src="../shared/constants.js"></script>
+    <script src="../shared/utils.js"></script>
+    <script src="onboarding.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,429 @@
+/* ================================================================
+   ContextVault — Onboarding Wizard Styles
+   ================================================================ */
+
+:root {
+    --ob-bg: #0a0c10;
+    --ob-bg-card: rgba(21, 24, 32, 0.8);
+    --ob-border: rgba(255, 255, 255, 0.06);
+    --ob-text: #e8eaf0;
+    --ob-text-muted: #6b7280;
+    --ob-accent: #6C63FF;
+    --ob-accent-glow: rgba(108, 99, 255, 0.3);
+    --ob-success: #00C9A7;
+    --ob-font: 'Inter', sans-serif;
+    --ob-radius: 14px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--ob-font);
+    background: var(--ob-bg);
+    color: var(--ob-text);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background-image:
+        radial-gradient(ellipse at 20% 50%, rgba(108, 99, 255, 0.08) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 50%, rgba(0, 201, 167, 0.06) 0%, transparent 50%);
+}
+
+.ob-container {
+    width: 100%;
+    max-width: 520px;
+    min-height: 580px;
+    display: flex;
+    flex-direction: column;
+    padding: 24px;
+}
+
+/* Progress */
+.ob-progress {
+    height: 3px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    margin-bottom: 28px;
+    overflow: hidden;
+}
+
+.ob-progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--ob-accent), #a78bfa);
+    border-radius: 10px;
+    transition: width 0.4s ease;
+}
+
+/* Steps */
+.ob-steps {
+    flex: 1;
+    position: relative;
+}
+
+.ob-step {
+    display: none;
+    animation: stepIn 0.35s ease;
+}
+
+.ob-step.active {
+    display: block;
+}
+
+@keyframes stepIn {
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Hero */
+.ob-hero {
+    text-align: center;
+    padding: 20px 0 24px;
+}
+
+.ob-hero-icon {
+    font-size: 56px;
+    margin-bottom: 16px;
+    filter: drop-shadow(0 0 20px var(--ob-accent-glow));
+}
+
+.ob-hero-icon-done {
+    filter: drop-shadow(0 0 20px rgba(0, 201, 167, 0.3));
+}
+
+.ob-hero h1 {
+    font-size: 28px;
+    font-weight: 800;
+    margin-bottom: 10px;
+    letter-spacing: -0.5px;
+}
+
+.ob-gradient-text {
+    background: linear-gradient(135deg, var(--ob-accent), #a78bfa, var(--ob-success));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.ob-subtitle {
+    color: var(--ob-text-muted);
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+/* Features */
+.ob-features {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 8px;
+}
+
+.ob-feature {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    padding: 14px 16px;
+    background: var(--ob-bg-card);
+    border: 1px solid var(--ob-border);
+    border-radius: 12px;
+    backdrop-filter: blur(8px);
+}
+
+.ob-feature-icon {
+    font-size: 22px;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.ob-feature strong {
+    font-size: 13px;
+    display: block;
+    margin-bottom: 2px;
+}
+
+.ob-feature p {
+    color: var(--ob-text-muted);
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+/* Step Headers */
+.ob-step-header {
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+.ob-step-icon {
+    font-size: 36px;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.ob-step-header h2 {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+/* Forms */
+.ob-form {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.ob-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ob-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-top: 10px;
+    margin-bottom: 4px;
+}
+
+.ob-input,
+.ob-textarea,
+.ob-select {
+    width: 100%;
+    padding: 11px 14px;
+    background: rgba(21, 24, 32, 0.9);
+    border: 1px solid var(--ob-border);
+    border-radius: 10px;
+    color: var(--ob-text);
+    font-size: 14px;
+    font-family: var(--ob-font);
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+.ob-input:focus,
+.ob-textarea:focus,
+.ob-select:focus {
+    border-color: var(--ob-accent);
+    box-shadow: 0 0 0 3px var(--ob-accent-glow);
+}
+
+.ob-input::placeholder,
+.ob-textarea::placeholder {
+    color: rgba(255, 255, 255, 0.15);
+}
+
+.ob-textarea {
+    resize: vertical;
+}
+
+.ob-select option {
+    background: #151820;
+}
+
+/* Privacy Cards */
+.ob-privacy-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.ob-privacy-card {
+    padding: 14px 16px;
+    background: var(--ob-bg-card);
+    border: 1px solid var(--ob-border);
+    border-radius: 12px;
+}
+
+.ob-privacy-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 4px;
+}
+
+.ob-privacy-header strong {
+    font-size: 13px;
+}
+
+.ob-privacy-card p {
+    font-size: 12px;
+    color: var(--ob-text-muted);
+    margin-bottom: 6px;
+    line-height: 1.4;
+}
+
+.ob-badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+.ob-badge-green {
+    background: rgba(0, 201, 167, 0.15);
+    color: var(--ob-success);
+}
+
+/* Toggle */
+.ob-toggle {
+    position: relative;
+    display: inline-block;
+    width: 40px;
+    height: 22px;
+}
+
+.ob-toggle input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.ob-toggle-slider {
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 22px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.ob-toggle-slider::before {
+    content: '';
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    left: 3px;
+    top: 3px;
+    background: #fff;
+    border-radius: 50%;
+    transition: 0.3s;
+}
+
+.ob-toggle input:checked+.ob-toggle-slider {
+    background: var(--ob-accent);
+}
+
+.ob-toggle input:checked+.ob-toggle-slider::before {
+    transform: translateX(18px);
+}
+
+/* Summary */
+.ob-summary {
+    text-align: left;
+    padding: 16px;
+    background: var(--ob-bg-card);
+    border: 1px solid var(--ob-border);
+    border-radius: 12px;
+    margin: 10px 0;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.ob-summary strong {
+    color: var(--ob-accent);
+}
+
+/* Tip */
+.ob-tip {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    padding: 12px 14px;
+    background: rgba(108, 99, 255, 0.08);
+    border: 1px solid rgba(108, 99, 255, 0.15);
+    border-radius: 10px;
+    margin-top: 10px;
+}
+
+.ob-tip span {
+    font-size: 18px;
+}
+
+.ob-tip p {
+    font-size: 12px;
+    color: var(--ob-text-muted);
+    line-height: 1.5;
+}
+
+/* Navigation */
+.ob-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 20px;
+    margin-top: auto;
+}
+
+.ob-nav-dots {
+    display: flex;
+    gap: 6px;
+}
+
+.ob-nav-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+}
+
+.ob-nav-dot.active {
+    background: var(--ob-accent);
+    box-shadow: 0 0 8px var(--ob-accent-glow);
+    width: 20px;
+    border-radius: 10px;
+}
+
+.ob-btn {
+    padding: 10px 22px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    font-family: var(--ob-font);
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s ease;
+}
+
+.ob-btn:active {
+    transform: scale(0.96);
+}
+
+.ob-btn-primary {
+    background: linear-gradient(135deg, var(--ob-accent), #8b7aff);
+    color: white;
+    box-shadow: 0 4px 14px var(--ob-accent-glow);
+}
+
+.ob-btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px var(--ob-accent-glow);
+}
+
+.ob-btn-ghost {
+    background: none;
+    color: var(--ob-text-muted);
+    border: 1px solid var(--ob-border);
+}
+
+.ob-btn-ghost:hover {
+    color: var(--ob-text);
+    border-color: rgba(255, 255, 255, 0.15);
+}
+
+.ob-text-muted {
+    color: var(--ob-text-muted);
+}

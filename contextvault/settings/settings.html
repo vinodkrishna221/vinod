@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=800, initial-scale=1.0">
+    <title>ContextVault — Settings</title>
+    <link rel="stylesheet" href="settings.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="st-container">
+        <header class="st-header">
+            <div class="st-logo">
+                <span>🧠</span>
+                <span class="st-logo-text">ContextVault</span>
+                <span class="st-badge">Settings</span>
+            </div>
+        </header>
+
+        <div class="st-content">
+            <!-- Observation Settings -->
+            <section class="st-section">
+                <h2 class="st-section-title">👁️ Observation</h2>
+                <div class="st-card">
+                    <div class="st-setting-row">
+                        <div>
+                            <strong>Enable Observation</strong>
+                            <p class="st-desc">Automatically monitor conversations on AI platforms.</p>
+                        </div>
+                        <label class="st-toggle">
+                            <input type="checkbox" id="set-observation-enabled" checked>
+                            <span class="st-toggle-slider"></span>
+                        </label>
+                    </div>
+                    <hr class="st-divider">
+                    <h3 class="st-sub-title">Platform Toggles</h3>
+                    <div class="st-setting-row">
+                        <div><strong>🤖 ChatGPT</strong>
+                            <p class="st-desc">chat.openai.com / chatgpt.com</p>
+                        </div>
+                        <label class="st-toggle"><input type="checkbox" id="set-plat-chatgpt" checked><span
+                                class="st-toggle-slider"></span></label>
+                    </div>
+                    <div class="st-setting-row">
+                        <div><strong>🟠 Claude</strong>
+                            <p class="st-desc">claude.ai</p>
+                        </div>
+                        <label class="st-toggle"><input type="checkbox" id="set-plat-claude" checked><span
+                                class="st-toggle-slider"></span></label>
+                    </div>
+                    <div class="st-setting-row">
+                        <div><strong>💎 Gemini</strong>
+                            <p class="st-desc">gemini.google.com</p>
+                        </div>
+                        <label class="st-toggle"><input type="checkbox" id="set-plat-gemini" checked><span
+                                class="st-toggle-slider"></span></label>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Injection Settings -->
+            <section class="st-section">
+                <h2 class="st-section-title">💉 Context Injection</h2>
+                <div class="st-card">
+                    <div class="st-setting-row">
+                        <div>
+                            <strong>Injection Mode</strong>
+                            <p class="st-desc">How context is injected into AI tools.</p>
+                        </div>
+                        <select id="set-injection-mode" class="st-select">
+                            <option value="manual">Manual Only</option>
+                            <option value="auto">Automatic</option>
+                            <option value="off">Disabled</option>
+                        </select>
+                    </div>
+                    <div class="st-setting-row">
+                        <div>
+                            <strong>Max Token Budget</strong>
+                            <p class="st-desc">Maximum context length to inject (in tokens).</p>
+                        </div>
+                        <input type="number" id="set-max-tokens" class="st-input-sm" min="100" max="2000" value="500">
+                    </div>
+                </div>
+            </section>
+
+            <!-- AI Extraction Settings -->
+            <section class="st-section">
+                <h2 class="st-section-title">🤖 AI Extraction</h2>
+                <div class="st-card">
+                    <div class="st-setting-row">
+                        <div>
+                            <strong>Gemini API Key</strong>
+                            <p class="st-desc">Enter your Gemini API key for AI-powered extraction.
+                                <a href="https://aistudio.google.com/apikey" target="_blank" style="color: #6C63FF;">Get
+                                    a free key from Google AI Studio →</a>
+                            </p>
+                        </div>
+                        <input type="password" id="set-gemini-api-key" class="st-input" placeholder="AIza..."
+                            style="max-width: 280px;">
+                    </div>
+                    <hr class="st-divider">
+                    <div class="st-setting-row">
+                        <div>
+                            <strong>Enable AI-Powered Extraction</strong>
+                            <p class="st-desc">Use Gemini Flash to classify memories with higher accuracy. Requires an
+                                API key above.</p>
+                        </div>
+                        <label class="st-toggle"><input type="checkbox" id="set-ai-enabled"><span
+                                class="st-toggle-slider"></span></label>
+                    </div>
+                    <div class="st-setting-row">
+                        <div>
+                            <strong>Show Confirmation for Uncertain Memories</strong>
+                            <p class="st-desc">Prompt you to confirm or reject memories with medium confidence.</p>
+                        </div>
+                        <label class="st-toggle"><input type="checkbox" id="set-ai-confirmation" checked><span
+                                class="st-toggle-slider"></span></label>
+                    </div>
+                    <div class="st-setting-row">
+                        <div>
+                            <strong>Auto-Store Confidence Threshold</strong>
+                            <p class="st-desc">Memories above this threshold are saved automatically. Range: 0.5 – 1.0
+                                <br><span id="threshold-value" style="color: #6C63FF; font-weight: 600;">0.8</span>
+                            </p>
+                        </div>
+                        <input type="range" id="set-ai-threshold" min="0.5" max="1.0" step="0.05" value="0.8"
+                            class="st-slider" style="width: 160px;">
+                    </div>
+                </div>
+            </section>
+
+            <!-- Privacy Settings -->
+            <section class="st-section">
+                <h2 class="st-section-title">🔒 Privacy & Security</h2>
+                <div class="st-card">
+                    <div class="st-setting-row">
+                        <div>
+                            <strong>Sensitive Content Filter</strong>
+                            <p class="st-desc">Skip passwords, credit cards, SSNs.</p>
+                        </div>
+                        <label class="st-toggle"><input type="checkbox" id="set-sensitive-filter" checked><span
+                                class="st-toggle-slider"></span></label>
+                    </div>
+                    <div class="st-setting-row">
+                        <div>
+                            <strong>Capture Notifications</strong>
+                            <p class="st-desc">Notify when a new memory is captured.</p>
+                        </div>
+                        <label class="st-toggle"><input type="checkbox" id="set-capture-review"><span
+                                class="st-toggle-slider"></span></label>
+                    </div>
+                    <div class="st-setting-row st-full-width">
+                        <div>
+                            <strong>Topic Blocklist</strong>
+                            <p class="st-desc">Topics that should never be captured (comma-separated).</p>
+                        </div>
+                        <input type="text" id="set-blocklist" class="st-input"
+                            placeholder="e.g., health, finance, passwords">
+                    </div>
+                </div>
+            </section>
+
+            <!-- Danger Zone -->
+            <section class="st-section">
+                <h2 class="st-section-title">⚠️ Data Management</h2>
+                <div class="st-card st-card-danger">
+                    <div class="st-setting-row">
+                        <div>
+                            <strong>Re-run Onboarding</strong>
+                            <p class="st-desc">Restart the setup wizard.</p>
+                        </div>
+                        <button id="btn-rerun-onboarding" class="st-btn st-btn-secondary">🔁 Re-run</button>
+                    </div>
+                    <hr class="st-divider">
+                    <div class="st-setting-row">
+                        <div>
+                            <strong>Clear All Data</strong>
+                            <p class="st-desc">Permanently delete all memories, profile, and settings.</p>
+                        </div>
+                        <button id="btn-clear-all" class="st-btn st-btn-danger">🗑️ Clear Everything</button>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Save Bar -->
+        <div class="st-save-bar" id="save-bar" style="display:none">
+            <span>You have unsaved changes</span>
+            <button id="btn-save" class="st-btn st-btn-primary">Save Settings</button>
+        </div>
+    </div>
+
+    <script src="../shared/constants.js"></script>
+    <script src="../shared/utils.js"></script>
+    <script src="settings.js"></script>
+</body>
+
+</html>

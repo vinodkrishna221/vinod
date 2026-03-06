@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=600, initial-scale=1.0">
+    <title>ContextVault</title>
+    <link rel="stylesheet" href="popup.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="cv-app">
+        <!-- Header -->
+        <header class="cv-header">
+            <div class="cv-header-left">
+                <div class="cv-logo">
+                    <span class="cv-logo-icon">🧠</span>
+                    <span class="cv-logo-text">ContextVault</span>
+                </div>
+            </div>
+            <div class="cv-header-right">
+                <button id="btn-settings" class="cv-icon-btn" title="Settings">⚙️</button>
+            </div>
+        </header>
+
+        <!-- Profile Card -->
+        <section class="cv-profile-card" id="profile-card">
+            <div class="cv-profile-header">
+                <span class="cv-profile-avatar">👤</span>
+                <div class="cv-profile-info">
+                    <h2 id="profile-name">Your AI Profile</h2>
+                    <p id="profile-role" class="cv-text-muted">Add memories to build your profile</p>
+                </div>
+                <div class="cv-profile-badge" id="memory-count-badge">0</div>
+            </div>
+            <div class="cv-profile-tags" id="profile-tags"></div>
+        </section>
+
+        <!-- Action Bar -->
+        <section class="cv-action-bar">
+            <div class="cv-search-wrapper">
+                <span class="cv-search-icon">🔍</span>
+                <input type="text" id="search-input" class="cv-search-input" placeholder="Search memories...">
+            </div>
+            <div class="cv-action-buttons">
+                <button id="btn-scan" class="cv-btn cv-btn-secondary" title="Scan current page for memories">
+                    <span>🔍</span> Scan
+                </button>
+                <button id="btn-inject" class="cv-btn cv-btn-primary" title="Inject context into current AI">
+                    <span>💉</span> Inject
+                </button>
+                <button id="btn-add" class="cv-btn cv-btn-secondary" title="Add memory manually">
+                    <span>➕</span> Add
+                </button>
+            </div>
+        </section>
+
+        <!-- Filter Bar -->
+        <section class="cv-filter-bar">
+            <button class="cv-filter-chip active" data-filter="all">All</button>
+            <button class="cv-filter-chip" data-filter="identity">👤 Identity</button>
+            <button class="cv-filter-chip" data-filter="skills">🛠️ Skills</button>
+            <button class="cv-filter-chip" data-filter="projects">🎯 Projects</button>
+            <button class="cv-filter-chip" data-filter="preferences">💡 Prefs</button>
+            <button class="cv-filter-chip" data-filter="goals">🚀 Goals</button>
+            <button class="cv-filter-chip" data-filter="context">📚 Context</button>
+            <button class="cv-filter-chip" data-filter="style">🗣️ Style</button>
+        </section>
+
+        <!-- Memory List -->
+        <section class="cv-memory-list" id="memory-list">
+            <div class="cv-empty-state" id="empty-state">
+                <div class="cv-empty-icon">📭</div>
+                <h3>No memories yet</h3>
+                <p>Start chatting with ChatGPT, Claude, or Gemini — ContextVault will automatically learn about you.</p>
+                <button id="btn-add-first" class="cv-btn cv-btn-primary">➕ Add your first memory</button>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="cv-footer">
+            <button id="btn-export-json" class="cv-footer-btn" title="Export as JSON">📤 Export</button>
+            <button id="btn-import" class="cv-footer-btn" title="Import memories">📥 Import</button>
+            <div class="cv-footer-info">
+                <span id="footer-stats" class="cv-text-muted">0 memories</span>
+            </div>
+        </footer>
+
+        <!-- Add Memory Modal -->
+        <div class="cv-modal-overlay" id="modal-add" style="display:none">
+            <div class="cv-modal">
+                <div class="cv-modal-header">
+                    <h3>Add Memory</h3>
+                    <button class="cv-modal-close" data-close-modal="modal-add">✕</button>
+                </div>
+                <div class="cv-modal-body">
+                    <label class="cv-label">What should I remember?</label>
+                    <textarea id="add-memory-content" class="cv-textarea" rows="3"
+                        placeholder="e.g., I'm a React developer who prefers TypeScript..."></textarea>
+                    <label class="cv-label">Category</label>
+                    <select id="add-memory-category" class="cv-select">
+                        <option value="identity">👤 Identity</option>
+                        <option value="skills">🛠️ Skills & Expertise</option>
+                        <option value="projects">🎯 Projects</option>
+                        <option value="preferences">💡 Preferences</option>
+                        <option value="goals">🚀 Goals</option>
+                        <option value="context">📚 Context</option>
+                        <option value="style">🗣️ Communication Style</option>
+                    </select>
+                </div>
+                <div class="cv-modal-footer">
+                    <button class="cv-btn cv-btn-ghost" data-close-modal="modal-add">Cancel</button>
+                    <button id="btn-save-memory" class="cv-btn cv-btn-primary">Save Memory</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Edit Memory Modal -->
+        <div class="cv-modal-overlay" id="modal-edit" style="display:none">
+            <div class="cv-modal">
+                <div class="cv-modal-header">
+                    <h3>Edit Memory</h3>
+                    <button class="cv-modal-close" data-close-modal="modal-edit">✕</button>
+                </div>
+                <div class="cv-modal-body">
+                    <label class="cv-label">Memory content</label>
+                    <textarea id="edit-memory-content" class="cv-textarea" rows="3"></textarea>
+                    <label class="cv-label">Category</label>
+                    <select id="edit-memory-category" class="cv-select">
+                        <option value="identity">👤 Identity</option>
+                        <option value="skills">🛠️ Skills & Expertise</option>
+                        <option value="projects">🎯 Projects</option>
+                        <option value="preferences">💡 Preferences</option>
+                        <option value="goals">🚀 Goals</option>
+                        <option value="context">📚 Context</option>
+                        <option value="style">🗣️ Communication Style</option>
+                    </select>
+                    <input type="hidden" id="edit-memory-id">
+                </div>
+                <div class="cv-modal-footer">
+                    <button class="cv-btn cv-btn-ghost" data-close-modal="modal-edit">Cancel</button>
+                    <button id="btn-update-memory" class="cv-btn cv-btn-primary">Update</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Inject Preview Modal -->
+        <div class="cv-modal-overlay" id="modal-inject" style="display:none">
+            <div class="cv-modal cv-modal-lg">
+                <div class="cv-modal-header">
+                    <h3>💉 Context Briefing Preview</h3>
+                    <button class="cv-modal-close" data-close-modal="modal-inject">✕</button>
+                </div>
+                <div class="cv-modal-body">
+                    <p class="cv-text-muted">This text will be injected into the current AI tool's input field:</p>
+                    <pre class="cv-preview-text" id="inject-preview-text"></pre>
+                </div>
+                <div class="cv-modal-footer">
+                    <button class="cv-btn cv-btn-ghost" data-close-modal="modal-inject">Cancel</button>
+                    <button id="btn-confirm-inject" class="cv-btn cv-btn-primary">Inject Now</button>
+                    <button id="btn-copy-inject" class="cv-btn cv-btn-secondary">📋 Copy</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Import Modal -->
+        <div class="cv-modal-overlay" id="modal-import" style="display:none">
+            <div class="cv-modal">
+                <div class="cv-modal-header">
+                    <h3>📥 Import Memories</h3>
+                    <button class="cv-modal-close" data-close-modal="modal-import">✕</button>
+                </div>
+                <div class="cv-modal-body">
+                    <label class="cv-label">Select a ContextVault JSON export file:</label>
+                    <input type="file" id="import-file" class="cv-file-input" accept=".json">
+                    <div id="import-preview" class="cv-import-preview" style="display:none"></div>
+                </div>
+                <div class="cv-modal-footer">
+                    <button class="cv-btn cv-btn-ghost" data-close-modal="modal-import">Cancel</button>
+                    <button id="btn-confirm-import" class="cv-btn cv-btn-primary" disabled>Import</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Toast Notification -->
+        <div id="toast" class="cv-toast" style="display:none">
+            <span id="toast-message"></span>
+        </div>
+
+        <!-- Memory Confirmation Toast -->
+        <div id="confirm-toast" class="cv-confirm-toast" style="display:none">
+            <div class="cv-confirm-content">
+                <span class="cv-confirm-icon">🧠</span>
+                <span id="confirm-toast-message">New memory detected</span>
+            </div>
+            <div class="cv-confirm-actions">
+                <button id="btn-confirm-yes" class="cv-btn-sm cv-btn-primary">✅ Save</button>
+                <button id="btn-confirm-no" class="cv-btn-sm cv-btn-ghost">❌ Skip</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../shared/constants.js"></script>
+    <script src="../shared/utils.js"></script>
+    <script src="popup.js"></script>
+</body>
+
+</html>
